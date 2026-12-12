@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="icon" type="image/png" href="images/Modern Library Management Logo.png">
+    <link rel="stylesheet" href="stylee.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+<!-- verti side bar -->
+<aside class="sidebar">
+
+    <div class="logo">
+        <img src="images/Modern Library Management Logo.png" alt="Library Management System">
+    </div>
+
+    <nav>
+        <a href="index.html" class="nav-link" data-page="home">
+             <span>Dashboard</span>
+        </a>
+
+        <a href="borrow.html" class="nav-link active" data-page="borrow" aria-current="page">
+             <span>Borrow Book</span>
+        </a>
+
+        <a href="admin.html" class="nav-link" data-page="admin">
+             <span>Admin Panel</span>
+        </a>
+    </nav>
+</aside>
+
+ <main id="borrow" class="page">
+
+        <div class="card borrow-card">
+
+            <div class="card-header">
+
+                <h2>Borrow Book</h2>
+
+                <p>
+                    Enter the book code or name to borrow a book.
+                </p>
+
+            </div>
+
+
+            <div class="borrow-layout">
+                <section class="available-books">
+                    <h3>Available Books</h3>
+                    <div class="search-box">
+                        <input
+                            type="search"
+                            id="bookSearch"
+                            placeholder="Search title, author, or code..."
+                            aria-label="Search available books"
+                        >
+                    </div>
+                    <div id="availableBooksList" class="available-books-list" aria-live="polite">
+                        <p class="book-list-empty">Loading books...</p>
+                    </div>
+                </section>
+
+                <div class="borrow-details-column">
+                    <section class="book-info">
+                        <h3>Book Information</h3>
+                        <div id="selectedBookInfo" class="book-placeholder">
+                            <div class="big-book">📚</div>
+                            <h3>No book selected</h3>
+                            <p>Select a book from the available list.</p>
+                        </div>
+                    </section>
+
+                    <form class="borrower-details" id="borrowForm">
+                        <h3>Borrower Details</h3>
+
+                        <label for="borrowerName">Member Name</label>
+                        <input
+                            type="text"
+                            id="borrowerName"
+                            placeholder="Enter member name"
+                            autocomplete="name"
+                            required
+                        >
+
+                        <label for="borrowerId">Member ID</label>
+                        <input
+                            type="text"
+                            id="borrowerId"
+                            placeholder="Enter member ID"
+                            required
+                        >
+
+                        <label for="borrowDate">Borrow Date</label>
+                        <input type="date" id="borrowDate" required>
+
+                        <label for="dueDate">Due Date</label>
+                        <input type="date" id="dueDate" required>
+
+                        <button class="primary-btn" id="confirmBorrowButton" type="submit" disabled>
+                            Confirm Borrow
+                        </button>
+                        <p id="borrowMessage" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+
+    </main>

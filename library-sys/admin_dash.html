@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="icon" type="image/png" href="images/Modern Library Management Logo.png">
+    <link rel="stylesheet" href="stylee.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <img src="images/Modern Library Management Logo.png" alt="Library Management System">
+        </div>
+
+        <nav>
+            <a href="reg.html" class="nav-link">
+                <span>Register</span>
+            </a>
+
+            <a href="member.html" class="nav-link">
+                <span>Member List</span>
+            </a>
+
+            <a href="admin_dash.html" class="nav-link active" aria-current="page">
+                <span>Inventory</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <div class="admin-card" id="adminDashboard">
+
+            <!-- HEADER -->
+            <div class="admin-header">
+                <div>
+                    <h2>🛡️ Admin Panel</h2>
+                    <p>Monitor and manage book records.</p>
+                </div>
+
+                <button class="logout-btn" onclick="adminLogout()">
+                    Logout
+                </button>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="statistics">
+
+                <div class="stat blue">
+                    <span>📚</span>
+                    <p>Total Books</p>
+                    <h2 id="totalBooks">0</h2>
+                </div>
+
+                <div class="stat green">
+                    <span>👤</span>
+                    <p>Total Members</p>
+                    <h2 id="totalMembers">0</h2>
+                </div>
+
+                <div class="stat orange">
+                    <span>🕒</span>
+                    <p>Currently Borrowed</p>
+                    <h2 id="currentlyBorrowed">0</h2>
+                </div>
+
+                <div class="stat purple">
+                    <span>✓</span>
+                    <p>Returned This Month</p>
+                    <h2 id="returnedThisMonth">0</h2>
+                </div>
+
+            </div>
+
+            <!-- INVENTORY -->
+            <div class="table-section">
+                <div class="table-title">
+                    <h2>Book Inventory</h2>
+                    <button class="add-book-btn" type="button" data-open-book-form>
+                        + Add Book
+                    </button>
+                </div>
+
+                <form class="add-book-form" id="addBookForm" hidden>
+                    <input type="hidden" id="editingBookIndex" value="">
+                    <div class="add-book-fields">
+                        <div>
+                            <label for="bookCode">Book Code</label>
+                            <input type="text" id="bookCode" name="bookCode" placeholder="e.g. B001" required>
+                        </div>
+                        <div>
+                            <label for="bookTitle">Book Title</label>
+                            <input type="text" id="bookTitle" name="bookTitle" placeholder="Enter book title" required>
+                        </div>
+                        <div>
+                            <label for="bookAuthor">Author</label>
+                            <input type="text" id="bookAuthor" name="bookAuthor" placeholder="Enter author" required>
+                        </div>
+                        <div>
+                            <label for="bookQuantity">Copies</label>
+                            <input type="number" id="bookQuantity" name="bookQuantity" min="1" step="1" value="1" required>
+                        </div>
+                    </div>
+                    <div class="add-book-actions">
+                        <button class="primary-btn" id="saveBookButton" type="submit">Save Book</button>
+                        <button class="cancel-book-btn" type="button" data-close-book-form>Cancel</button>
+                    </div>
+                </form>
+
+                <p id="inventoryMessage" role="status" aria-live="polite"></p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Book Code</th>
+                                <th>Book Title</th>
+                                <th>Author</th>
+                                <th>Copies</th>
+                                <th>Available</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                            <tr>
+                                <td colspan="6" class="empty">No books in inventory yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- BORROWED BOOKS -->
+            <div class="table-section">
+                <div class="table-title">
+                    <h2>Borrowed Books</h2>
+
+                    <input
+                        type="search"
+                        id="borrowedBookSearch"
+                        placeholder="Search by member or book..."
+                        aria-label="Search borrowed books by member or book"
+                    >
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Member Name</th>
+                                <th>Book Title</th>
+                                <th>Borrow Date</th>
+                                <th>Borrow Time</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="borrowedBooksTableBody">
+                            <tr>
+                                <td colspan="7" class="empty">
+                                    No borrowed books yet.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- RECENTLY RETURNED -->
+            <div class="table-section recently" id="recentlyReturned">
+                <div class="table-title">
+                    <h2>Recently Returned</h2>
+                    <button class="view-returned-btn" type="button" data-toggle-returned aria-expanded="false" aria-controls="recentlyReturnedTableBody">
+                        View All
+                    </button>
+                    <button class="clear-logs-btn" type="button" data-clear-returned-logs>
+                        Clear Logs
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Member Name</th>
+                                <th>Book Title</th>
+                                <th>Return Date</th>
+                                <th>Return Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentlyReturnedTableBody">
+                            <tr>
+                                <td colspan="5" class="empty">
+                                    No returned books yet.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

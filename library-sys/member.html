@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System - Members</title>
+    <link rel="icon" type="image/png" href="images/Modern Library Management Logo.png">
+    <link rel="stylesheet" href="stylee.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <img src="images/Modern Library Management Logo.png" alt="Library Management System">
+        </div>
+
+        <nav>
+            <a href="reg.html" class="nav-link">
+                <span>Register</span>
+            </a>
+
+            <a href="member.html" class="nav-link active" aria-current="page">
+                <span>Member List</span>
+            </a>
+
+            <a href="admin_dash.html" class="nav-link">
+                <span>Inventory</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <section class="member-page">
+
+            <div class="member-header">
+                <div>
+                    <span class="member-eyebrow">LIBRARY DIRECTORY</span>
+                    <h1>Member List</h1>
+                    <p>View and manage registered library members.</p>
+                </div>
+
+                <span class="member-count" id="memberCount" aria-live="polite">
+                    <strong>0</strong>
+                    <span>Total Members</span>
+                </span>
+            </div>
+            <p id="memberMessage" role="status" aria-live="polite"></p>
+
+            <!-- SEARCH -->
+            <div class="member-toolbar">
+                <div class="member-toolbar-copy">
+                    <h2>Registered members</h2>
+                    <p>Browse your library community.</p>
+                </div>
+                <label class="member-search">
+                    <span>Search members</span>
+                    <input
+                        type="search"
+                        id="searchMember"
+                        placeholder="Search by name, ID, or email..."
+                        aria-label="Search members by name, ID, or email"
+                    >
+                </label>
+            </div>
+
+            <!-- MEMBER TABLE -->
+            <div class="member-table-card">
+                <div class="table-container">
+                    <table id="memberTable">
+                        <thead>
+                            <tr>
+                                <th>Member ID</th>
+                                <th>Full Name</th>
+                                <th>Email Address</th>
+                                <th>Phone Number</th>
+                                <th>Course / Grade</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="memberTableBody">
+                            <tr>
+                                <td colspan="6" class="empty">
+                                    No registered members found.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

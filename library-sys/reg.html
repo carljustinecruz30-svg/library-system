@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="icon" type="image/png" href="images/Modern Library Management Logo.png">
+    <link rel="stylesheet" href="stylee.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+    <div class="logo">
+        <img src="images/Modern Library Management Logo.png" alt="Library Management System">
+    </div>
+
+    <nav>
+        <a href="reg.html" class="nav-link active" data-page="register" aria-current="page">
+             <span>Register</span>
+        </a>
+
+        <a href="member.html" class="nav-link" data-page="borrow">
+             <span>Member List</span>
+        </a>
+
+        <a href="admin_dash.html" class="nav-link" data-page="Logs">
+             <span>Inventory</span>
+        </a>
+    </nav>
+</aside>
+
+    <main id="register" class="page">
+
+        <div class="card register-card">
+
+            <div class="card-header">
+
+                <h2> Register</h2>
+
+                <p>
+                    Create a new library member account.
+                </p>
+
+            </div>
+
+
+            <form
+                class="form"
+                id="memberRegistrationForm"
+                action="api.php?resource=libraryMembers&amp;action=register"
+                method="post"
+                data-native-post
+            >
+                <label for="fullName">Full Name</label>
+                <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    placeholder="Enter full name"
+                    autocomplete="name"
+                    required
+                >
+
+                <label for="memberId">Student ID / Member ID</label>
+                <input
+                    type="text"
+                    id="memberId"
+                    name="memberId"
+                    placeholder="Enter student ID or member ID"
+                    autocomplete="off"
+                    required
+                >
+
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter email address"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="phone">Phone Number</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="Enter phone number"
+                    autocomplete="tel"
+                    required
+                >
+
+                <label for="course">Course / Grade</label>
+                <input
+                    type="text"
+                    id="course"
+                    name="course"
+                    placeholder="Enter course or grade"
+                    required
+                >
+
+                <button class="primary-btn" type="submit">Register</button>
+                <p id="registrationMessage" role="status" aria-live="polite"></p>
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

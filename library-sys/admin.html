@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="icon" type="image/png" href="images/Modern Library Management Logo.png">
+    <link rel="stylesheet" href="stylee.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+<!-- verti side bar -->
+<aside class="sidebar">
+
+    <div class="logo">
+        <img src="images/Modern Library Management Logo.png" alt="Library Management System">
+    </div>
+
+    <nav>
+        <a href="index.html" class="nav-link" data-page="home">
+             <span>Dashboard</span>
+        </a>
+
+        <a href="borrow.html" class="nav-link" data-page="borrow">
+             <span>Borrow Book</span>
+        </a>
+
+        <a href="admin.html" class="nav-link active" data-page="admin" aria-current="page">
+             <span>Admin Panel</span>
+        </a>
+    </nav>
+</aside>
+
+<main id="admin" class="page">
+
+        <div class="login-card" id="adminLogin">
+
+            <div class="login-icon">
+                🛡️
+            </div>
+
+            <h2>Admin Login</h2>
+
+            <p>
+                Enter your administrator credentials
+                to access the Admin Panel.
+            </p>
+
+
+            <form id="adminLoginForm">
+                <label for="adminUsername">Username</label>
+                <input
+                    type="text"
+                    id="adminUsername"
+                    name="username"
+                    placeholder="Enter username"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="adminPassword">Password</label>
+                <input
+                    type="password"
+                    id="adminPassword"
+                    name="password"
+                    placeholder="Enter password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button class="primary-btn" type="submit">🔐 Login</button>
+                <p id="loginMessage" role="status" aria-live="polite"></p>
+            </form>
+
+        </div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="icon" type="image/png" href="images/Modern Library Management Logo.png">
+    <link rel="stylesheet" href="stylee.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <img src="images/Modern Library Management Logo.png" alt="Library Management System">
+        </div>
+
+        <nav>
+            <a href="index.html" class="nav-link active" aria-current="page"><span>Dashboard</span></a>
+            <a href="borrow.html" class="nav-link"><span>Borrow Book</span></a>
+            <a href="admin.html" class="nav-link"><span>Admin Panel</span></a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <h1>Dashboard</h1>
+        <p>Welcome to your Library Management System.</p>
+        <div id="dashboardMessage" role="status" aria-live="polite"></div>
+
+        <div class="dashboard-stats">
+
+            <div class="stat-card total-books">
+                <span>📚</span>
+                <h3>Total Books</h3>
+                <h2 id="dashboardTotalBooks">0</h2>
+            </div>
+
+            <div class="stat-card total-members">
+                <span>👥</span>
+                <h3>Total Members</h3>
+                <h2 id="dashboardTotalMembers">0</h2>
+            </div>
+
+            <div class="stat-card borrowed-books">
+                <span>📤</span>
+                <h3>Borrowed Books</h3>
+                <h2 id="dashboardBorrowedBooks">0</h2>
+            </div>
+
+            <div class="stat-card returned-books">
+                <span>📥</span>
+                <h3>Returned Books</h3>
+                <h2 id="dashboardReturnedBooks">0</h2>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>
